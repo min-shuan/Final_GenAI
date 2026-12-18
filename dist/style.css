@@ -1,0 +1,233 @@
+/* 深海色玻璃面板與黃銅邊框 */
+:root{color-scheme:dark;--ink:#081835f5;--cream:#fff3cf;--line:#f7ca80;--blue:#93eee8}
+*{box-sizing:border-box}
+body{margin:0;background:#071735;color:var(--cream);font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif;overflow:hidden}
+[hidden]{display:none!important}
+button,input{font:inherit;padding:9px 16px;color:inherit;border:1px solid #75afbd99;border-radius:7px;background:#0c2443ee;cursor:pointer}
+button{font-weight:600;transition:background .15s,transform .15s;touch-action:manipulation}
+button:hover,button:focus-visible,button.chosen{background:#194969;border-color:var(--line);transform:translateY(-2px)}
+button:disabled{opacity:.52;cursor:default}
+.gold,.gold:hover{background:linear-gradient(#ffedaf,#f4ba68);color:#352337;border:2px solid #fff1b7;box-shadow:0 3px #975539,0 5px 14px #0005}
+.gold:hover{filter:brightness(1.15)}
+#cover,#stars,#world,#land,#actors{position:fixed;inset:0;overflow:hidden}
+/* 封面獨立調色，保留遊戲內的金色互動提示。 */
+#cover{background:linear-gradient(90deg,#04112c55,transparent 70%),url(title.png?v=013) center/cover}
+#menu{position:absolute;top:50%;left:29%;width:56%;transform:translate(-50%,-50%);text-align:center;color:#eaf5fc;text-shadow:0 2px 12px #081632}
+h1{font:400 min(6.1vw,11.5vh)/1.48 "Songti TC","PMingLiU","Noto Serif TC",serif;letter-spacing:.15em;text-indent:.15em;margin:0;color:#f0f5f9;text-shadow:0 0 20px #92c6f348,0 2px 5px #0d1e3c66}
+.english{font:italic clamp(15px,1.4vw,25px)/1.6 Georgia,serif;letter-spacing:.095em;color:#c2d9ee}
+.orn{display:flex;align-items:center;justify-content:center;gap:11px;margin:clamp(16px,4dvh,48px) auto;font-size:13px;color:#f0e2c3}
+.orn:before,.orn:after{content:'';width:12%;height:1px;background:linear-gradient(90deg,transparent,#b8c8d995)}
+.orn:after{transform:rotate(180deg)}
+#menu button{display:block;position:relative;font-weight:400;margin:5px auto;width:clamp(192px,16vw,270px);font-size:clamp(17px,1.32vw,24px);letter-spacing:.24em;text-indent:.24em;line-height:1.6;background:transparent;border:0;text-shadow:0 1px 5px #041027,0 1px 14px #041027;color:#dceaf6}
+#menu button:before,#menu button:after{content:'✧';position:absolute;top:50%;translate:0 -50%;font-size:.64em;opacity:0;transition:opacity .35s}
+#menu button:before{left:9%}
+#menu button:after{right:9%}
+#menu #start,#menu button:is(:hover,:focus-visible){color:#fff1cd;text-shadow:0 0 12px #ffd89988,0 1px 6px #08102f;background:linear-gradient(90deg,transparent,#a1caed14,transparent)}
+#menu :is(#start,button:hover,button:focus-visible):before,#menu :is(#start,button:hover,button:focus-visible):after{opacity:.85}
+#menu:has(button:not(#start):is(:hover,:focus-visible)) #start{color:#dceaf6;background:none}
+#menu:has(button:not(#start):is(:hover,:focus-visible)) #start:before,#menu:has(button:not(#start):is(:hover,:focus-visible)) #start:after{opacity:0}
+#edition{position:absolute;bottom:18px;left:24px;color:#bbccdfb3;font-size:12px;letter-spacing:.13em}
+#cover:not([hidden])~nav button:not(.chosen){border-color:transparent;background:#07193340;color:#d3e4ef}
+#cover:not([hidden])~nav button:hover{border-color:#d3e4ef88}
+/* 封面只讓蜂群靠海面發光。原有粒子保留給遊戲內夜景。 */
+#cover:not([hidden])+#stars{display:none}
+nav,#tools{position:fixed;right:18px;top:16px;display:flex;gap:8px}
+nav button{font-size:22px;width:44px;height:44px;padding:0;border-color:#f6d596a8}
+#tools{right:122px}
+#stars{pointer-events:none}
+#stars i{position:absolute;width:3px;height:3px;background:#cdffff;box-shadow:0 0 9px 2px #53ffff;animation:drift 5s infinite alternate ease-in-out}
+@keyframes drift{0%{opacity:.05;translate:-15px 12px}70%{opacity:1}100%{opacity:.3;translate:20px -27px}}
+/* 海港以百分比座標定位，窄螢幕隨玩家捲動 */
+#island{position:absolute;width:max(100vw,165dvh,840px);height:max(100dvh,56.25vw);overflow:hidden}
+#land,#actors{position:absolute}
+#land{background:url(town.png) center/100% 100%;transition:filter 2s}
+.dusk #land{filter:sepia(.35) hue-rotate(-22deg) brightness(.85)}
+.night #land{filter:brightness(.58) hue-rotate(15deg) saturate(.95)}
+aside,#hint,#notice{position:fixed;background:var(--ink);border:1px solid #f7ca80ba;box-shadow:0 4px 15px #00112e50;border-radius:9px;padding:10px 16px}
+aside{top:16px;left:18px;pointer-events:none}
+#time,small{color:var(--blue);font-size:14px}
+#mission{white-space:pre-line}
+#hint,#notice{bottom:3%;left:50%;translate:-50% 0;width:max-content;max-width:94vw}
+#notice{z-index:5}
+#hero,.spot{position:absolute;transform:translate(-50%,-100%);text-align:center;padding:0;background:none;border:0;filter:drop-shadow(0 3px 2px #16112160)}
+.spot:hover,.spot:focus-visible{transform:translate(-50%,-100%);background:none;filter:drop-shadow(0 0 6px gold)}
+#hero{pointer-events:none}
+.spot b,#hero b{display:block;margin:auto;padding:2px 9px;font-size:14px;color:white;background:#0c1d39e8;border-radius:5px;width:max-content}
+#hero b{color:#ffdd8f}
+.face{display:block;width:clamp(56px,5vw,88px);aspect-ratio:.765;background:url(portraits.png) var(--pos) 58%/600% auto no-repeat;margin:auto}
+.left{scale:-1 1}
+.bee{animation:bob .34s infinite alternate}
+@keyframes bob{to{translate:0 -6px}}
+/* 對話與活動 */
+dialog{margin:auto;width:min(530px,94vw);max-height:94dvh;padding:24px;border:2px solid #e2bc7b;border-radius:14px;color:inherit;background:linear-gradient(155deg,#142f50,#0a1431);box-shadow:0 18px 100px #020b27aa}
+dialog[open]{animation:rise .32s ease-out}
+@keyframes rise{from{opacity:0;translate:0 12px}}
+dialog::backdrop{background:#020c28a6;backdrop-filter:blur(4px)}
+h2{font-family:serif;color:#ffe3a5;margin:0 0 12px;letter-spacing:.08em}
+p{white-space:pre-wrap;margin:10px 0 16px}
+.row,form,.choices,.pair{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+form{flex-wrap:nowrap}
+input{min-width:0;flex:1;width:100%;cursor:text}
+input::placeholder{color:#bbccdc}
+.choices button{flex:1}
+
+.pair{justify-content:space-between;margin:0 1vw;align-items:end}
+.pair .face{width:min(25vw,23vh,200px)}
+dialog.talk{width:min(920px,96vw);background:transparent;border:0;box-shadow:none;padding:0;margin:auto auto 4dvh}
+.panel{background:var(--ink);border:2px solid #efca88;border-radius:12px;padding:14px 20px}
+.panel h2{display:inline-block;margin-right:15px}
+.close{float:right;padding:4px 10px}
+#log{max-height:21dvh;overflow:auto;min-height:72px}
+#log p{margin:0 0 5px}
+#log .mine{color:#a2dfef}
+.bee{font-size:48px;text-align:center;color:var(--line)}
+#cup{margin:12px auto;width:78px;height:90px;border:3px solid #dfedff;border-radius:4px 4px 16px 16px;transition:background .3s}
+@media(max-aspect-ratio:1/1){#menu{width:100%;left:50%;top:49%}h1{font-size:12.5vw}#cover{background-position:65%;box-shadow:inset 0 0 0 100vmax #050d2f6b}#tools{top:70px;right:10px}aside{left:6px;font-size:14px;max-width:58vw;padding:6px 10px}nav{right:10px}.panel{padding:10px}button{padding:8px 10px}}
+@media(max-height:530px){#menu{top:50%}#menu button{margin:8px auto;padding:4px}#edition{display:none}.orn{margin:4px auto}.pair .face{width:12vh}#log{min-height:40px}.row,form{margin-top:5px}dialog{padding:12px}#tools button{padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* 光潮、海鳥與靠岸時的像素蜂 */
+.spark,.bird{position:absolute;color:white;pointer-events:none;animation:glint 3s infinite;opacity:0}
+.bird{font:bold 14px serif;letter-spacing:-2px;animation:sail 36s infinite linear;text-shadow:0 2px #31559170}
+@keyframes glint{50%{opacity:1;scale:1.4}}
+@keyframes sail{from{left:-5%;opacity:.9}to{left:102%;opacity:.9}}
+.bee{margin:28px auto;width:42px;height:24px;background:repeating-linear-gradient(90deg,#71ead9 0 9px,#1a6892 9px 14px);border-radius:45%;box-shadow:0 0 16px #79e6ff;position:relative}
+.bee:before,.bee:after{content:'';position:absolute;width:18px;height:17px;bottom:95%;left:2px;border-radius:16px 16px 0;background:#c4fbff;rotate:12deg}
+.bee:after{left:20px;scale:-1 1}
+
+/* 蜂群放在文字之下，選單點擊維持原樣。 */
+#swarm{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@media(max-aspect-ratio:1/1){#swarm{opacity:.48}#cover #menu{text-shadow:0 2px 10px #081632}}
+
+/* 圖集依腳底定位，姓名移出碰撞區，不再墊高人物。 */
+.doll{height:clamp(64px,min(10dvh,6vw),115px);position:relative;display:block;aspect-ratio:.94;margin:auto;pointer-events:none}
+.doll>i{display:block;width:auto;position:absolute;bottom:0;left:50%;translate:-50% 0;height:100%;background-repeat:no-repeat;filter:url(#cutout)}
+#hero .doll:before,.spot .doll:before{content:"";position:absolute;left:20%;right:20%;bottom:-3%;height:11%;border-radius:50%;background:#34222464;box-shadow:0 1px 3px #4f352455}
+#hero b,.spot:has(.doll) b{position:absolute;left:50%;translate:-50% 0;white-space:nowrap}
+.spot:has(.doll) b{bottom:calc(100% + 5px)}
+#hero b{top:calc(100% + 5px);max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.choices .doll{height:min(27dvh,33vw,186px);margin:4px auto 10px}
+.choices button{min-width:0;padding-inline:2px}
+@media(max-height:540px){.doll{height:50px}.spot b,#hero b{font-size:12px;padding:1px 4px}}
+/* 開發者檢視採深色獨立捲動區，避免改變原對話排版。 */
+.inspector{position:fixed;z-index:200;inset:2vh 2vw auto auto;width:min(440px,92vw);max-height:92vh;overflow:auto;padding:22px;background:#0c2438fa;color:#e1f7fa;border:1px solid #72c4c3;border-radius:16px;text-align:left;font:15px/1.6 system-ui;box-shadow:0 10px 40px #0006}
+.inspector :is(h2,h3,summary,strong,small,p,pre){color:inherit;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit}
+.inspector summary{padding:10px 0;color:#ffdc95;cursor:pointer;border-top:1px solid #386275}
+.inspector button{float:right}
+/* 手帳關係圖的節點與連線使用相同的百分比座標。 */
+.network{position:relative;height:clamp(215px,34vh,315px);border:1px solid #648499;border-radius:16px;background:radial-gradient(ellipse,#23435b,#0a1d36)}
+.edges,.edges svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.edges line{stroke:#ddbd7c;stroke-width:2;vector-effect:non-scaling-stroke}
+.network .pin,.edgeNum{position:absolute;translate:-50% -50%;padding:3px 10px;border-radius:14px}
+.network .face{display:block;width:clamp(40px,6vh,60px);margin:auto}
+.pin.chosen,.edgeNum{background:#ffdf9c;color:#102543}
+.edgeNum{padding:0 5px;font-size:12px}
+.memo{display:block;width:100%;text-align:left;margin:6px 0;overflow-wrap:anywhere}
+
+/* 暫停服務時保留輸入框和關係提示。 */
+.talk .angryNote{color:#ffd5b8;border-left:3px solid #f39577;padding:4px 10px;background:#a044242e}
+/* 入夜後，銀潮只出現在兩側水面。閃光跟著地圖捲動，保留中央棧橋動線。 */
+.night #land{filter:brightness(.46) hue-rotate(23deg) saturate(1.1)}
+.night #actors{background:linear-gradient(180deg,#041a4899,transparent 49%,#08173a33)}
+.night #actors:before,.night #actors:after{content:"";position:absolute;top:78%;height:19%;width:41%;pointer-events:none;background:radial-gradient(ellipse,#77fffa55,transparent 69%),radial-gradient(ellipse at 50% 50%,#c0ffff 0 1px,transparent 2px) 0 0/43px 21px,radial-gradient(ellipse,#54dde9 0 1px,transparent 2px) 8px 0/23px 37px;mask-image:radial-gradient(ellipse,black,transparent 75%);animation:silverSea 6s ease-in-out infinite alternate}
+.night #actors:after{right:0;animation-delay:-3s}
+@keyframes silverSea{from{opacity:.56;background-position:0 0,0 0,12px 3px}to{opacity:1;background-position:0 0,50px 6px,-28px -5px}}
+.night .spot b{color:#fff2b9;border:1px solid #cda470aa;border-radius:8px}
+.night .shore b{background:#082e49;color:#c3ffff;border-color:#7dede8;box-shadow:0 0 18px #75fbff77}
+.shore.surveyed b:before{content:"✓ "}
+.contract{background:#06172c;border:1px solid #c5a575;border-radius:9px;padding:14px 18px;color:#ffebc3}
+.contract p{margin-bottom:0}
+.inspector{pointer-events:auto}
+
+/* 抉擇的兩邊共用等寬、同色、同層級的按鈕，不指定預選答案。 */
+.fateRow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 2px}
+.fateOption{background:#153854;border:1px solid #99bacc;color:#fff5da;min-height:52px;padding:9px 4px}
+.fateOption:hover,.fateOption:focus-visible{background:#27526d;border-color:#fff5da;transform:none}
+.storyPrompt{border-style:dashed;color:#bdebf2;font-size:14px}
+.storyPrompt:before{content:'✧  '}
+
+/* 暮色變化獨立於立繪，星光在天上，漂光蜂只沿著水面移動。 */
+dialog.silverFilm[open]{position:fixed;inset:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;padding:0;border:0;border-radius:0;overflow:hidden;animation:none;background:#070e28}
+
+/* 完整保留兩側潮燈與下緣水面，非寬螢幕用深藍留邊。 */
+.tideMovie{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.skipFilm{position:absolute;bottom:4%;right:3%;font-size:14px;background:#07162cb8}
+.skipFilm:focus:not(:focus-visible){outline:none}
+/* 地圖使用原圖比例放置六盞光暈，東邊的緞帶只有腳邊一點光。 */
+#island .nightRail{display:none;position:absolute;inset:70% 0 auto 0;height:100%;pointer-events:none}
+.night #island .nightRail{display:block}
+.nightRail i{position:absolute;translate:-50% -50%;width:11%;aspect-ratio:1;background:radial-gradient(#fff9c8 0%,#ffb546b0 9%,#ff8b2938 32%,transparent 65%);mix-blend-mode:screen}
+.nightRail i:last-child{width:5%;aspect-ratio:3;text-align:center;color:#fff5df;font:normal 19px serif;background:radial-gradient(#ffe9ac80,transparent 70%)}
+/* 名牌不參與角色座標計算，收件後仍可點擊原居民。 */
+.spot .newsBadge{position:absolute;bottom:103%;left:50%;transform:translateX(-50%);white-space:nowrap;background:#ffeab6;color:#182845;font:bold 14px/1.6 sans-serif;padding:3px 10px;border-radius:12px;box-shadow:0 2px 7px #04152c77}
+#log .receipt{display:block;margin:.4rem 0;color:#ffd88a;font-size:.9em}
+
+/* 三個工作檯共用視覺層次，手機窄螢幕可在對話框內捲動。 */
+dialog.stall{width:min(660px,96vw);background:radial-gradient(ellipse at 8% 0,#23425b,transparent 58%),#0b1b34;padding:clamp(14px,3vw,26px)}
+.stallHead,.worktop,.samples,.bank,.track{display:flex;align-items:center;justify-content:center;gap:18px}
+.stallHead{justify-content:flex-start;gap:14px}
+.stallHead .face{width:52px;margin:0;border-bottom:1px solid #d1b985}
+.stallHead h2{margin:0}.stallHead small{letter-spacing:.13em}
+.stall .guide{font-size:15px;margin:12px 0}
+.worktop{padding:18px;background:radial-gradient(ellipse at 50% 100%,#274367,#09142b 82%);border:1px solid #56829788;border-radius:13px;box-shadow:inset 0 0 24px #0004}
+.feedback{margin-top:15px;min-height:1.7em;color:#abe9e6;font-size:15px}
+.stall .row{justify-content:center}.stall .row button{min-width:100px}
+.stall button:focus-visible{outline:3px solid #ffdd91;outline-offset:3px}
+.worktop h3{margin:6px 0;color:#ffdc99}.worktop p{font-size:14px;margin:4px 0 14px}
+.samples{width:100%;justify-content:space-evenly;font-size:14px;text-align:center;gap:6px}
+.drinkView{width:30%;text-align:center}.order{width:65%}
+.tumbler{position:relative;display:flex;flex-direction:column-reverse;width:clamp(59px,9vw,88px);height:124px;border:3px solid #caecffd9;border-radius:5px 5px 18px 18px;margin:18px auto 12px;background:linear-gradient(115deg,#ffffff4d,#bde7ff0d);overflow:hidden;box-shadow:0 7px 14px #030b2080}
+.tumbler:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#11244a33,transparent 9%,#ffffff66 11% 15%,transparent 17% 80%,#05163844),radial-gradient(circle at 67% 65%,#fff8 1px,transparent 2px) 0 0/21px 27px}
+.tumbler i{background:linear-gradient(#ffffff50,transparent),var(--juice);height:30%;border-top:2px solid #ffffff88;animation:fillCup .24s ease-out;transform-origin:bottom}
+@keyframes fillCup{from{transform:scaleY(.05)}}
+.meter{position:relative;height:14px;background:linear-gradient(90deg,#112338 32%,#e9b65f 32% 68%,#112338 68%);border:1px solid #88c4dc77;border-radius:4px}
+.meter i{position:absolute;top:-5px;height:22px;width:4px;background:white;box-shadow:0 0 6px white;border-radius:3px}
+.pantry{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.pantry button{font-size:14px;padding:6px 2px;background:linear-gradient(180deg,#26445d,#102239);border-color:#7293a8}
+.pantry button:before{content:'';display:block;width:25px;height:30px;margin:5px auto 2px;border:2px solid #e9f4fa;border-radius:8px 8px 5px 5px;box-shadow:0 -7px 0 -3px #d7ae79,inset 4px 0 #ffffff66;background:linear-gradient(0deg,var(--juice) 68%,transparent 69%)}
+.pantry button:hover{border-color:var(--juice)}.pantry button:disabled{opacity:.4}
+/* 五角繡框的線段以起點為旋轉中心，縫好的緞帶覆蓋在底稿上方。 */
+.stall2 .worktop{background:radial-gradient(ellipse at 30% 10%,#2c5f5a,#091f30)}
+.hoop{position:relative;width:min(300px,48vw,44dvh);aspect-ratio:1;border:7px double #e0bc86;border-radius:50%;background:repeating-linear-gradient(45deg,#fff1 0 1px,transparent 1px 4px),#18413f;box-shadow:0 0 0 3px #6e452d,0 9px 16px #0005}
+.stitchCard{max-width:41%}.stitchCard h3{font:26px serif}
+.thread{position:absolute;transform-origin:0 50%;border-top:2px dashed #cde5ce8c}
+.thread.sewn{border-top:3px solid #ffffdf;box-shadow:0 0 5px #ffe5a8}
+.petal{position:absolute;left:39%;top:15%;width:22%;height:35%;border-radius:65% 25% 50% 30%;transform-origin:50% 100%;background:linear-gradient(130deg,#fffbe2,#94b7ae 65%,#ffca72);opacity:.08;transition:opacity .3s}
+.petal.stitched{opacity:.67}
+.hoop .pin{position:absolute;translate:-50% -50%;padding:0;width:clamp(30px,4vw,40px);aspect-ratio:1;border-radius:50%;background:#163433;border:2px solid #ffdfa1;z-index:1}
+.pin.current{background:#ffe7ac;color:#432715;box-shadow:0 0 18px #ffd772}
+.pin.suggested{background:#09797b;outline:3px solid #9efff0}
+/* 調律用多面晶體與文字同步提示，不依賴聲音或單一色彩。 */
+.stall3 .worktop{flex-direction:column;background:radial-gradient(ellipse at 50% 105%,#423168,#0b142a 82%);padding:26px 12px}
+.bank{width:100%;gap:5%}
+.crystal{--gem:#68ceff;flex:0 0 24%;padding:0 0 10px;background:#0d1835;border:1px solid #6f789d;color:var(--gem);font:600 20px serif;letter-spacing:.1em}
+.gem1{--gem:#8de1bb}.gem2{--gem:#f8ca80}
+.crystal:before{content:'';display:block;margin:12px auto;width:58%;aspect-ratio:.75;clip-path:polygon(50% 0,95% 30%,82% 78%,50% 100%,18% 78%,5% 30%);background:conic-gradient(from 0deg at 50% 38%,#fff 0 20deg,var(--gem) 20deg 80deg,#42648b 80deg 143deg,var(--gem) 143deg 180deg,#fff 180deg 210deg,var(--gem) 210deg 279deg,#ffffffbb 279deg 360deg)}
+.crystal:disabled{opacity:.53}.crystal.sounding{opacity:1;box-shadow:0 0 24px var(--gem);border:2px solid var(--gem);background:#34506e;filter:brightness(1.35)}
+.track{gap:8px}.track span{border-bottom:1px solid #a4c4e9;min-width:24px;text-align:center}
+@media(max-width:520px){
+ .stall .worktop{padding:12px 8px;gap:12px}.stall .row button{min-width:auto;padding:8px 10px}
+ .stall2 .worktop{flex-direction:column}.hoop{width:min(62vw,38dvh)}.stitchCard{max-width:100%;text-align:center}.stitchCard p{display:none}.stitchCard h3{display:inline;margin-left:12px;font-size:18px}
+ .pantry button{font-size:13px}.order h3{font-size:16px}.stall .row{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){.tumbler i{animation:none}.petal{transition:none}}
+/* 抉擇插畫保留原始比例。初見時操作列留在圖外，避免遮擋雙月、瓶口及左手。 */
+dialog.queenWide[open],dialog.queenSplit[open]{display:grid;position:fixed;inset:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;padding:0;border:0;border-radius:0;overflow:hidden;background:radial-gradient(ellipse at 40% 50%,#152e51,#050e21 80%);animation:none}
+dialog.queenWide[open]{grid-template-rows:minmax(0,1fr) auto}
+.queenArt{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;align-self:center}
+.queenBar{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4vw,66px);padding:10px 12px max(10px,env(safe-area-inset-bottom));border-top:1px solid #bb976766;color:#ffe1a2;font-family:serif;background:#09172e}
+.queenBar button{flex-shrink:0}
+dialog.queenSplit[open]{grid-template-columns:minmax(0,1fr) clamp(380px,34vw,550px);grid-template-rows:minmax(0,1fr)}
+.queenSplit .queenArt{cursor:zoom-in}
+.queenText{grid-column:2;grid-row:1;overflow-y:auto;min-height:0;padding:clamp(18px,2vw,36px);background:linear-gradient(145deg,#142f50,#09172e);border-left:1px solid #bb976788}
+.queenText .close{position:static;float:right}
+.queenZoom{position:absolute;left:12px;bottom:12px;background:#08192de6;font-size:14px}
+.queenSplit.artMissing .queenText{grid-column:1/-1;max-width:640px;justify-self:center}
+.queenWide.artMissing .queenBar{grid-row:2}
+.queenSplit.artMissing .queenZoom{display:none}
+@media(max-width:860px){
+ dialog.queenSplit[open]{grid-template-columns:1fr;grid-template-rows:min(35dvh,56vw) minmax(0,1fr)}
+ .queenText{grid-column:1;grid-row:2;border-left:0;border-top:1px solid #bb976788}
+ .queenZoom{bottom:auto;top:6px;left:6px;font-size:12px;padding:5px 8px}
+ .queenBar{font-size:14px;flex-wrap:wrap}
+}

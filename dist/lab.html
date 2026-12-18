@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汐璃市｜記憶實驗室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#16475b,transparent 64%) fixed,#071628;color:#e7f5fc;font:16px/1.7 system-ui,sans-serif}main{width:min(94%,1200px);margin:5vh auto}
+h1,h2{font-family:serif;color:#ffe0a2;margin:6px 0}small,summary,a,#status{color:#93e0dc}section{border:1px solid #416075;background:#0b2136dd;padding:clamp(14px,2vw,28px);margin:20px 0;border-radius:16px}
+button,select{font:inherit;background:#143550;color:inherit;border:1px solid #60859a;border-radius:8px;padding:6px 14px;margin:4px 6px 4px 0;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover,select:hover{border-color:#ffdc98}#start{background:#ffdb90;color:#332612}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:9px;text-align:right;border-bottom:1px solid #29465c}th{color:#97ceec}td:first-child,th:first-child{text-align:left;color:#ffe0a2}.scroll{overflow:auto}progress{width:100%;accent-color:#8bdcca}summary{cursor:pointer;padding:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;color:#b8cee0}details{border-bottom:1px solid #29465c}
+</style><main>
+<small>海底銀河日　／　P0　·　v0.5.4</small><h1>汐璃市記憶實驗室</h1>
+20 個固定情境，各跑四組。實驗只用虛構資料，不讀取遊戲存檔。<br>
+Base 僅當前問題　／　A 最近五輪　／　B 加入個人長期記憶與更正　／　C 再開放傳話
+<section><h2>01　檢索到什麼？</h2><div class="scroll" id="offline"></div>
+<p>16 題有已知答案，其中 4 題需同時找到傳話人與內容。另有 4 題只告訴其他人，用來檢查資訊越界。舊值與越界越低越好。平均 B 為近期對話與檢索資料的 UTF-8 位元組數。</p></section>
+<section><h2>02　模型怎麼答？</h2>
+<p id="status" role="status">確認本機伺服器中…</p>
+<select id="runs" aria-label="實驗次數"><option value="1">一輪 · 80 題次</option><option value="3">三輪 · 240 題次</option></select>
+<button id="start" disabled>執行 Gemini</button><button id="stop" disabled>暫停</button><button id="reset">清除連線結果</button>
+<p>每題完成後自動存到此瀏覽器。使用相同網址可續跑，請只開一個實驗分頁。連線會用到額度。遇到暫時性錯誤逐步延長等待，連續失敗會自動暫停。</p>
+<div id="warning" role="alert" style="color:#ffbe9c"></div>
+<details><summary>付費估算設定 · 每百萬 tokens 美元單價</summary>
+<label>輸入 <input id="priceIn" type="number" min="0" step=".01" value="0.30"></label>
+<label>輸出 <input id="priceOut" type="number" min="0" step=".01" value="2.50"></label>
+<p>預設費率為可調範例，未計免費額度、快取或失敗請求。實際費用以帳單為準。</p></details>
+<p id="totals"></p>
+<progress id="progress" value="0" max="80"></progress><div class="scroll" id="online"></div>
+<p>依成功回覆計算。答案採字串比對。傳話命中接受諾亞、瑪拉、露娜、艾莉絲、艾瑞絲，原名命中限英文，愛麗絲留待複核，舊值提及可能是在糾正舊說法，越界命中也可能是猜中。重複率比對同組同輪去除標點與空白後的整句。請人工核對語意。失敗欄記錄累計失敗嘗試。</p>
+<button id="csv">逐題 CSV</button><button id="json">完整 JSON</button></section>
+<section><h2>03　逐題核對</h2><select id="filter" aria-label="篩選組別"><option>全部</option><option>Base</option><option>A</option><option>B</option><option>C</option></select><div id="list"></div></section>
+</main><script src="story.js"></script><script src="memory.js"></script><script src="social.js"></script><script src="bench.js"></script><script src="lab.js"></script></html>
